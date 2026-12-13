@@ -20,6 +20,7 @@
   --card-bg: #1e1e1e;
   --list-group-bg: #1e1e1e;
   --hover-bg: #007bff;
+  color-scheme: dark;
 }
 
 /* Base Styles */
@@ -140,6 +141,14 @@ a:hover, a:focus {
   text-decoration: none;
 }
 
+.navbar > .container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 /* Navbar controls container */
 .navbar-controls {
   display: flex;
@@ -156,6 +165,8 @@ a:hover, a:focus {
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
   transition: all 0.3s ease;
   position: static;
 }
@@ -178,13 +189,9 @@ a:hover, a:focus {
   color: #fff;
 }
 
-/* Update button content based on theme */
-#darkModeToggle::before {
-  content: "☀️";
-}
-
-[data-theme="dark"] #darkModeToggle::before {
-  content: "🌙";
+#darkModeToggle:focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 3px;
 }
 
 /* Mobile Menu Toggle */
@@ -198,9 +205,14 @@ a:hover, a:focus {
 }
 
 /* Mobile Menu Improvements */
-@media (max-width: 768px) {
+@media (max-width: 1000px) {
+  .navbar {
+    padding: 15px 8px;
+  }
+
   .navbar .container {
     position: relative;
+    padding: 0 8px;
   }
   
   .navbar-controls {
@@ -257,7 +269,7 @@ a:hover, a:focus {
 }
 
 /* Desktop nav styles */
-@media (min-width: 769px) {
+@media (min-width: 1001px) {
   .menu-toggle {
     display: none;
   }
@@ -276,6 +288,16 @@ a:hover, a:focus {
     width: auto;
     gap: 20px;
   }
+}
+
+[data-theme="dark"] .text-muted {
+  color: #b8c0c8 !important;
+}
+
+[data-theme="dark"] .form-control {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-color: #777;
 }
 
 /* Sections */

@@ -1,40 +1,29 @@
-document.addEventListener("DOMContentLoaded", function () {
-    // Load Header and Footer Dynamically
-    Promise.all([
-        fetch("header.html").then(response => response.ok ? response.text() : ""),
-        fetch("footer.html").then(response => response.ok ? response.text() : "")
-    ]).then(([header, footer]) => {
-        const headerPlaceholder = document.getElementById("header-placeholder");
-        const footerPlaceholder = document.getElementById("footer-placeholder");
-
-        if (headerPlaceholder) headerPlaceholder.innerHTML = header;
-        if (footerPlaceholder) footerPlaceholder.innerHTML = footer;
-
-        initializeEventListeners(); // Ensure event listeners run after header/footer load
-    }).catch(error => console.error("Error loading header or footer:", error));
-   });
-    function initializeEventListeners() {
-        setupDarkModeToggle(); // Initialize dark mode toggle properly
-        setupMenuToggle(); // Fix mobile menu interactions
-    }
-
     function setupDarkModeToggle() {
         const darkModeToggle = document.querySelector("#darkModeToggle");
         if (!darkModeToggle) return;
-    
-        // Retrieve saved theme from localStorage
-        const savedTheme = localStorage.getItem("theme") || "light";
-        document.documentElement.setAttribute("data-theme", savedTheme);
-        darkModeToggle.textContent = savedTheme === "dark" ? "Light Mode" : "Dark Mode";
-    
-        // Add toggle event
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            darkModeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+        }
+
+        let savedTheme;
+        try {
+            savedTheme = localStorage.getItem("theme");
+        } catch (error) {
+            console.warn("Could not read the saved theme:", error);
+        }
+        applyTheme(savedTheme === "dark" ? "dark" : "light");
+
         darkModeToggle.addEventListener("click", () => {
             const currentTheme = document.documentElement.getAttribute("data-theme");
             const newTheme = currentTheme === "dark" ? "light" : "dark";
-    
-            document.documentElement.setAttribute("data-theme", newTheme);
-            localStorage.setItem("theme", newTheme);
-            darkModeToggle.textContent = newTheme === "dark" ? "Light Mode" : "Dark Mode";
+            applyTheme(newTheme);
+            try {
+                localStorage.setItem("theme", newTheme);
+            } catch (error) {
+                console.warn("Could not save the theme:", error);
+            }
         });
     }
     
